@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1100" viewBox="0 0 1520 1100" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<title>Nidec 24H pinout (ZeCube, motor M1)</title>
+<defs><linearGradient id="mot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ced3"/><stop offset="1" stop-color="#8d949b"/></linearGradient></defs>
+<rect width="1520" height="1100" fill="#fbfbf9"/>
+<text x="30" y="52" font-size="30" font-weight="700" fill="#1a1a1a">Nidec 24H – Pinout of my motor</text>
+<text x="30" y="84" font-size="16" fill="#555">ZeCube · Motor M1 · 12 Dec 2026</text>
+<rect x="470" y="112" width="580" height="70" rx="18" fill="url(#mot)" stroke="#6b7177"/>
+<rect x="470" y="160" width="580" height="34" rx="10" fill="#2a2a2a"/>
+<text x="490" y="140" font-size="14" fill="#333">Motor (bottom view)</text>
+<rect x="596" y="150" width="328" height="86" rx="4" fill="#1d7a3e" stroke="#13552b"/>
+<text x="608" y="172" font-size="15" fill="#e8f5ec">SP-24H</text>
+<text x="906" y="190" font-size="30" font-weight="700" font-style="italic" fill="#fff" text-anchor="end">Nidec</text>
+<rect x="610.0" y="226" width="300.0" height="46" rx="4" fill="#f4f4f0" stroke="#9a9a92" stroke-width="1.5"/>
+<rect x="622.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="634.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">8</text>
+<rect x="658.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="670.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">7</text>
+<rect x="694.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="706.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">6</text>
+<rect x="730.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="742.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">5</text>
+<rect x="766.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="778.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">4</text>
+<rect x="802.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="814.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">3</text>
+<rect x="838.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="850.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">2</text>
+<rect x="874.0" y="232" width="24" height="20" rx="2" fill="#dcdcd4" stroke="#b5b5ac"/>
+<text x="886.0" y="247" font-size="13" font-weight="700" fill="#333" text-anchor="middle">1</text>
+<text x="924.0" y="246" font-size="14" fill="#555">← Pin</text>
+<text x="924.0" y="266" font-size="14" fill="#555">Viewed as in the photo, logo readable</text>
+<path d="M634.0,268 L634.0,300 C634.0,400 116.0,390 116.0,470 L116.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M634.0,268 L634.0,300 C634.0,400 116.0,390 116.0,470 L116.0,520" fill="none" stroke="#d62828" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M670.0,268 L670.0,300 C670.0,400 300.0,390 300.0,470 L300.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M670.0,268 L670.0,300 C670.0,400 300.0,390 300.0,470 L300.0,520" fill="none" stroke="#1f1f1f" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M706.0,268 L706.0,300 C706.0,400 484.0,390 484.0,470 L484.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M706.0,268 L706.0,300 C706.0,400 484.0,390 484.0,470 L484.0,520" fill="none" stroke="#f2c500" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M742.0,268 L742.0,300 C742.0,400 668.0,390 668.0,470 L668.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M742.0,268 L742.0,300 C742.0,400 668.0,390 668.0,470 L668.0,520" fill="none" stroke="#12925a" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M778.0,268 L778.0,300 C778.0,400 852.0,390 852.0,470 L852.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M778.0,268 L778.0,300 C778.0,400 852.0,390 852.0,470 L852.0,520" fill="none" stroke="#1f4fd1" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M814.0,268 L814.0,300 C814.0,400 1036.0,390 1036.0,470 L1036.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M814.0,268 L814.0,300 C814.0,400 1036.0,390 1036.0,470 L1036.0,520" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M850.0,268 L850.0,300 C850.0,400 1220.0,390 1220.0,470 L1220.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M850.0,268 L850.0,300 C850.0,400 1220.0,390 1220.0,470 L1220.0,520" fill="none" stroke="#f26a1b" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M886.0,268 L886.0,300 C886.0,400 1404.0,390 1404.0,470 L1404.0,520" fill="none" stroke="#2b2b2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M886.0,268 L886.0,300 C886.0,400 1404.0,390 1404.0,470 L1404.0,520" fill="none" stroke="#8b5a2b" stroke-width="8.5" stroke-linecap="round"/>
+<rect x="30.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#d62828" stroke-width="3"/>
+<path d="M30.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#d62828" stroke="#d62828" stroke-width="3"/>
+<text x="116.0" y="554" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">red</text>
+<text x="116.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 8</text>
+<text x="116.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">VM</text>
+<text x="116.0" y="666" font-size="15" fill="#222" text-anchor="middle">Motor supply</text>
+<text x="116.0" y="687" font-size="15" fill="#222" text-anchor="middle">+12 V</text>
+<line x1="44.0" y1="742" x2="188.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="116.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="116.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">+12 V</text>
+<text x="116.0" y="830" font-size="13" fill="#555" text-anchor="middle">battery / PSU</text>
+<rect x="214.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#1f1f1f" stroke-width="3"/>
+<path d="M214.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="3"/>
+<text x="300.0" y="554" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">black</text>
+<text x="300.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 7</text>
+<text x="300.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">GND</text>
+<text x="300.0" y="666" font-size="15" fill="#222" text-anchor="middle">Ground for motor</text>
+<text x="300.0" y="687" font-size="15" fill="#222" text-anchor="middle">and logic</text>
+<line x1="228.0" y1="742" x2="372.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="300.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="300.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">GND</text>
+<text x="300.0" y="830" font-size="13" fill="#555" text-anchor="middle">common with ESP32</text>
+<rect x="398.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#f2c500" stroke-width="3"/>
+<path d="M398.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#f2c500" stroke="#f2c500" stroke-width="3"/>
+<text x="484.0" y="554" font-size="22" font-weight="700" fill="#111" text-anchor="middle">yellow</text>
+<text x="484.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 6</text>
+<text x="484.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">Start</text>
+<text x="484.0" y="666" font-size="15" fill="#222" text-anchor="middle">Brake (BRAKE)</text>
+<text x="484.0" y="687" font-size="15" fill="#222" text-anchor="middle">LOW = brake</text>
+<text x="484.0" y="708" font-size="15" fill="#222" text-anchor="middle">HIGH = release</text>
+<line x1="412.0" y1="742" x2="556.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="484.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="484.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">D26</text>
+<text x="484.0" y="830" font-size="13" fill="#555" text-anchor="middle">BRAKE, all 3 motors</text>
+<rect x="582.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#12925a" stroke-width="3"/>
+<path d="M582.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#12925a" stroke="#12925a" stroke-width="3"/>
+<text x="668.0" y="554" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">green</text>
+<text x="668.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 5</text>
+<text x="668.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">PWM</text>
+<text x="668.0" y="666" font-size="15" fill="#222" text-anchor="middle">Speed, inverted</text>
+<text x="668.0" y="687" font-size="15" fill="#222" text-anchor="middle">HIGH = stop</text>
+<text x="668.0" y="708" font-size="15" fill="#222" text-anchor="middle">LOW = full speed</text>
+<line x1="596.0" y1="742" x2="740.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="668.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="668.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">D32</text>
+<text x="668.0" y="830" font-size="13" fill="#555" text-anchor="middle">LEDC, 20 kHz</text>
+<rect x="766.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#1f4fd1" stroke-width="3"/>
+<path d="M766.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#1f4fd1" stroke="#1f4fd1" stroke-width="3"/>
+<text x="852.0" y="554" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">blue</text>
+<text x="852.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 4</text>
+<text x="852.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">FW/RV</text>
+<text x="852.0" y="666" font-size="15" fill="#222" text-anchor="middle">Direction</text>
+<text x="852.0" y="687" font-size="15" fill="#222" text-anchor="middle">forward / reverse</text>
+<line x1="780.0" y1="742" x2="924.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="852.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="852.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">D4</text>
+<rect x="950.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#9a9a92" stroke-width="3"/>
+<path d="M950.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#ffffff" stroke="#9a9a92" stroke-width="3"/>
+<text x="1036.0" y="554" font-size="22" font-weight="700" fill="#111" text-anchor="middle">white</text>
+<text x="1036.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 3</text>
+<text x="1036.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">ENC_VCC</text>
+<text x="1036.0" y="666" font-size="15" fill="#222" text-anchor="middle">Encoder supply</text>
+<text x="1036.0" y="687" font-size="15" fill="#222" text-anchor="middle">3.3 V</text>
+<line x1="964.0" y1="742" x2="1108.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="1036.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="1036.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">3V3</text>
+<rect x="1134.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#f26a1b" stroke-width="3"/>
+<path d="M1134.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#f26a1b" stroke="#f26a1b" stroke-width="3"/>
+<text x="1220.0" y="554" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">orange</text>
+<text x="1220.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 2</text>
+<text x="1220.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">ENC_A</text>
+<text x="1220.0" y="666" font-size="15" fill="#222" text-anchor="middle">Encoder channel A</text>
+<text x="1220.0" y="687" font-size="15" fill="#222" text-anchor="middle">0 / 3.3 V</text>
+<line x1="1148.0" y1="742" x2="1292.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="1220.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="1220.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">D35</text>
+<text x="1220.0" y="830" font-size="13" fill="#555" text-anchor="middle">input only</text>
+<rect x="1318.0" y="520" width="172.0" height="330" rx="10" fill="#fff" stroke="#8b5a2b" stroke-width="3"/>
+<path d="M1318.0,530 a10,10 0 0 1 10,-10 h152.0 a10,10 0 0 1 10,10 v40 h-172.0 z" fill="#8b5a2b" stroke="#8b5a2b" stroke-width="3"/>
+<text x="1404.0" y="554" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">brown</text>
+<text x="1404.0" y="600" font-size="14" fill="#666" text-anchor="middle">Pin 1</text>
+<text x="1404.0" y="634" font-size="25" font-weight="700" fill="#111" text-anchor="middle">ENC_B</text>
+<text x="1404.0" y="666" font-size="15" fill="#222" text-anchor="middle">Encoder channel B</text>
+<text x="1404.0" y="687" font-size="15" fill="#222" text-anchor="middle">0 / 3.3 V</text>
+<line x1="1332.0" y1="742" x2="1476.0" y2="742" stroke="#ddd" stroke-width="1.5"/>
+<text x="1404.0" y="766" font-size="13" fill="#777" text-anchor="middle">Connects to (M1)</text>
+<text x="1404.0" y="802" font-size="28" font-weight="700" fill="#0b3d91" text-anchor="middle">D33</text>
+<rect x="30" y="882" width="1460" height="188" rx="10" fill="#fff" stroke="#d8d8d0" stroke-width="1.5"/>
+<text x="54.0" y="918" font-size="18" font-weight="700" fill="#1a1a1a">Electrical (measured)</text>
+<circle cx="59.0" cy="943" r="3.5" fill="#0b3d91"/>
+<text x="72.0" y="948" font-size="15" fill="#222">Start, PWM and FW/RV have internal pull-ups to approx. 3.3 V. A floating input reads</text>
+<text x="72.0" y="968" font-size="15" fill="#222">HIGH, so it is safe for the ESP32.</text>
+<circle cx="59.0" cy="992" r="3.5" fill="#0b3d91"/>
+<text x="72.0" y="997" font-size="15" fill="#222">Undriven: PWM HIGH = stopped, Start HIGH = released.</text>
+<circle cx="59.0" cy="1021" r="3.5" fill="#0b3d91"/>
+<text x="72.0" y="1026" font-size="15" fill="#222">Use a low-value pull-down on BRAKE (1k to 2.2k), otherwise it cannot overcome the</text>
+<text x="72.0" y="1046" font-size="15" fill="#222">internal pull-ups.</text>
+<text x="784.0" y="918" font-size="18" font-weight="700" fill="#1a1a1a">Encoder</text>
+<circle cx="789.0" cy="943" r="3.5" fill="#0b3d91"/>
+<text x="802.0" y="948" font-size="15" fill="#222">Supply ENC_VCC = 3.3 V, outputs swing 0 / 3.3 V.</text>
+<circle cx="789.0" cy="972" r="3.5" fill="#0b3d91"/>
+<text x="802.0" y="977" font-size="15" fill="#222">M2 and M3 use the same colors. Their ESP32 pins are in the schematic</text>
+<text x="802.0" y="997" font-size="15" fill="#222">Hardware/ZeCube.kicad_sch.</text>
+</svg>
