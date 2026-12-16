@@ -5145,7 +5145,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "C:/Users/Lev/Desktop/ESP32-DEVKIT-V1/ESP32-DEVKIT-V1.step"
+		(model "${KIPRJMOD}/../../../00_Libraries/KiCad/ESP32-DEVKIT-V1/ESP32-DEVKIT-V1.step"
 			(offset
 				(xyz 0 0 0)
 			)
