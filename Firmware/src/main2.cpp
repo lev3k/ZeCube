@@ -18,6 +18,7 @@ unsigned long PT_MS = 0;
 unsigned long PT_US = 0;
 unsigned long dT = 10000;
 int c = 0;
+int b = 0;
 
 volatile long prevPos = 0;
 volatile long encoderPos = 0;
@@ -26,11 +27,16 @@ long RPM = 0;
 long PWMValue = 0;
 
 float roll, pitch, yaw;
-float GyroX_Error, GyroY_Error, GyroZ_Error;
-float AccX_Error, AccY_Error, AccZ_Error;
-int16_t AccX_16x, AccY_16x, AccZ_16x;
-int16_t GyroX_16x, GyroY_16x, GyroZ_16x;
-int16_t AccX, AccY, AccZ;
+
+int16_t GyroX_raw, GyroY_raw, GyroZ_raw;
+float GyroX_dps, GyroY_dps, GyroZ_dps;
+float GyroX_error_dps, GyroY_error_dps, GyroZ_error_dps;
+float GyroX, GyroY, GyroZ;
+
+int16_t AccX_raw, AccY_raw, AccZ_raw;
+float AccX_g, AccY_g, AccZ_g;
+float AccX_error, AccY_error, AccZ_error;
+float AccX, AccY, AccZ;
 
 void IRAM_ATTR onEncA() {          // called on every change of A
   bool a = digitalRead(ENC_A);
@@ -47,44 +53,56 @@ void IRAM_ATTR onEncB() {          // called on every change of B
 }
 
 void GyroError() {
-  while (c < 1000) {
+  while (c < 10000) {
     Wire.beginTransmission(MPU);
     Wire.write(0x43);
     Wire.endTransmission(false);
     Wire.requestFrom(MPU, 6, true); 
-    GyroX_16x = Wire.read() << 8 | Wire.read();
-    GyroY_16x = Wire.read() << 8 | Wire.read();
-    GyroZ_16x = Wire.read() << 8 | Wire.read();
-    GyroX_Error =  GyroX_Error + GyroX_16x/131.0;
-    GyroY_Error =  GyroY_Error + GyroY_16x/131.0;
-    GyroZ_Error =  GyroZ_Error + GyroZ_16x/131.0;
+    GyroX_raw = Wire.read() << 8 | Wire.read();
+    GyroY_raw = Wire.read() << 8 | Wire.read();
+    GyroZ_raw = Wire.read() << 8 | Wire.read();
+
+    GyroX_dps = GyroX_raw / 131.0;
+    GyroY_dps = GyroY_raw / 131.0;
+    GyroZ_dps = GyroZ_raw / 131.0;
+
+    GyroX_error_dps = GyroX_error_dps + GyroX_dps;
+    GyroY_error_dps = GyroY_error_dps + GyroY_dps;
+    GyroZ_error_dps = GyroZ_error_dps + GyroZ_dps;
     c++;
   }
-  GyroX_Error = GyroX_Error / 1000.0;
-  GyroY_Error = GyroY_Error / 1000.0;
-  GyroZ_Error = GyroZ_Error / 1000.0;
-  Serial.printf("GyroX_Error: %.2f, GyroY_Error: %.2f, GyroZ_Error: %.2f\n", GyroX_Error, GyroY_Error, GyroZ_Error);
+    GyroX_error_dps = GyroX_error_dps /10000.0;
+    GyroY_error_dps = GyroY_error_dps /10000.0;
+    GyroZ_error_dps = GyroZ_error_dps /10000.0;
+
+  Serial.printf("GyroX_error_dps: %.2f, GyroY_error_dps: %.2f, GyroZ_error_dps: %.2f\n", GyroX_error_dps, GyroY_error_dps, GyroZ_error_dps);
 }
 
 void AccError() {
-  while (c < 500) {
+  while (b < 10000) {
     Wire.beginTransmission(MPU);
     Wire.write(0x3B);
     Wire.endTransmission(false);
     Wire.requestFrom(MPU, 6, true); 
-    AccX_16x = (Wire.read() << 8 | Wire.read()) / 16384.0;
-    AccY_16x = (Wire.read() << 8 | Wire.read()) / 16384.0;
-    AccZ_16x = (Wire.read() << 8 | Wire.read()) / 16384.0;
-    AccX_Error = AccX_Error + AccX_16x;
-    AccY_Error = AccY_Error + AccY_16x;
-    AccZ_Error = AccZ_Error + AccZ_16x;
-    c++;
-  }
-  AccX_Error = AccX_Error + ((atan(AccX_16x / sqrt(AccY_16x * AccY_16x + AccZ_16x * AccZ_16x))) * 180.0 / PI) / 500.0;
-  AccY_Error = AccY_Error + ((atan(-1 * (AccY_16x) / sqrt(AccY_16x * AccY_16x + AccZ_16x * AccZ_16x))) * 180.0 / PI) / 500.0;
-  AccZ_Error = AccZ_Error + ((atan(AccZ_16x / sqrt(AccX_16x * AccX_16x + AccY_16x * AccY_16x))) * 180.0 / PI) / 500.0;
+    AccX_raw = (Wire.read() << 8 | Wire.read());
+    AccY_raw = (Wire.read() << 8 | Wire.read());
+    AccZ_raw = (Wire.read() << 8 | Wire.read());
 
-  Serial.printf("AccX_Error: %.2f, AccY_Error: %.2f, AccZ_Error: %.2f\n", AccX_Error, AccY_Error, AccZ_Error);
+    AccX_g = AccX_raw / 16384.0;
+    AccY_g = AccY_raw / 16384.0;
+    AccZ_g = AccZ_raw / 16384.0;
+
+    AccX_error = AccX_error + (atan2 (AccY_g, AccZ_g)) * (180.0 / PI);
+    AccY_error = AccY_error + (atan2 (AccX_g, AccZ_g)) * (180.0 / PI);
+    AccZ_error = AccZ_error + AccZ_g;
+    b++;
+  }
+
+  AccX_error = AccX_error / 10000.0;
+  AccY_error = AccY_error / 10000.0;
+  AccZ_error = AccZ_error / 10000.0;
+
+  Serial.printf("AccX_Error: %.2f, AccY_Error: %.2f, AccZ_Error: %.2f\n", AccX_error, AccY_error, AccZ_error);
 }
 
 void setup() {
@@ -147,29 +165,40 @@ ledcWrite(PWM, 255);
     Wire.endTransmission(false);
     Wire.requestFrom(MPU, 6, true); // request 6 bytes (GYRO_XOUT_H to GYRO_ZOUT_L)
 
-    GyroX_16x = (Wire.read() << 8 | Wire.read()) / 131.0; 
-    GyroY_16x = (Wire.read() << 8 | Wire.read()) / 131.0; 
-    GyroZ_16x = (Wire.read() << 8 | Wire.read()) / 131.0;
+    GyroX_raw = (Wire.read() << 8 | Wire.read()); 
+    GyroY_raw = (Wire.read() << 8 | Wire.read()); 
+    GyroZ_raw = (Wire.read() << 8 | Wire.read());
+
+    GyroX_dps = GyroX_raw / 131.0;
+    GyroY_dps = GyroY_raw / 131.0;
+    GyroZ_dps = GyroZ_raw / 131.0;
+
+    GyroX = GyroX + (GyroX_dps - GyroX_error_dps) * (dT / 1000000.0);
+    GyroY = GyroY + (GyroY_dps - GyroY_error_dps) * (dT / 1000000.0);   
+    GyroZ = GyroZ + (GyroZ_dps - GyroZ_error_dps) * (dT / 1000000.0);
 
     Wire.beginTransmission(MPU);
     Wire.write(0x3B); // starting with register 0x3B (ACCEL_XOUT_H)
     Wire.endTransmission(false);
     Wire.requestFrom(MPU, 6, true); // request 6 bytes (ACCEL_XOUT_H to ACCEL_ZOUT_L)
 
-    AccX_16x = (Wire.read() << 8 | Wire.read()) / 16384.0;
-    AccY_16x = (Wire.read() << 8 | Wire.read()) / 16384.0;
-    AccZ_16x = (Wire.read() << 8 | Wire.read()) / 16384.0;
+    AccX_raw = (Wire.read() << 8 | Wire.read());
+    AccY_raw = (Wire.read() << 8 | Wire.read());
+    AccZ_raw = (Wire.read() << 8 | Wire.read());
 
-    AccX = (atan((float)AccY_16x / sqrt(pow((float)AccX_16x, 2) + pow((float)AccZ_16x, 2))) * 180 / PI) * 100;
-    AccY = (atan(-1 * (float)AccX_16x / sqrt(pow((float)AccY_16x, 2) + pow((float)AccZ_16x, 2))) * 180 / PI) * 100;
-    AccZ = (atan((float)AccZ_16x / sqrt(pow((float)AccX_16x, 2) + pow((float)AccY_16x, 2))) * 180 / PI) * 100;
+    AccX_g = AccX_raw / 16384.0;
+    AccY_g = AccY_raw / 16384.0;
+    AccZ_g = AccZ_raw / 16384.0;
 
-    Serial.printf("AccX: %.2f, AccY: %.2f, AccZ: %.2f\n", AccX / 100.0, AccY / 100.0, AccZ / 100.0);
+    AccX = (atan2 (AccY_g, AccZ_g)) * (180.0 / PI) - AccX_error;
+    AccY = (atan2 (AccX_g, AccZ_g)) * (180.0 / PI) - AccY_error;
 
-    roll = roll + ((GyroX_16x - GyroX_Error) * (dT / 1000000.0)); 
-    pitch = pitch + ((GyroY_16x - GyroY_Error) * (dT / 1000000.0)); 
-    yaw = yaw + ((GyroZ_16x - GyroZ_Error) * (dT / 1000000.0));
-    //Serial.printf("Roll: %.2f, Pitch: %.2f, Yaw: %.2f\n", roll, pitch, yaw);   
+    //Serial.printf("AccX: %.2f, AccY: %.2f\n", AccX, AccY);
+
+    roll =  0.96 * GyroX + 0.04 * AccX; 
+    pitch = 0.96 * GyroY + 0.04 * AccY; 
+    yaw = 1 * GyroZ;
+    Serial.printf("Roll: %.2f, Pitch: %.2f, Yaw: %.2f\n", roll, pitch, yaw);   
 
     PT_US = CT_US;
   }
