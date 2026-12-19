@@ -16,9 +16,11 @@ unsigned long CT_MS = 0;
 unsigned long CT_US = 0;
 unsigned long PT_MS = 0;
 unsigned long PT_US = 0;
-unsigned long dT = 10000;
+unsigned long dT = 10000; // 10ms
+float dts;
 int c = 0;
 int b = 0;
+float correction_factor = 0.98;
 
 volatile long prevPos = 0;
 volatile long encoderPos = 0;
@@ -92,9 +94,9 @@ void AccError() {
     AccY_g = AccY_raw / 16384.0;
     AccZ_g = AccZ_raw / 16384.0;
 
-    AccX_error = AccX_error + (atan2 (AccY_g, AccZ_g)) * (180.0 / PI);
-    AccY_error = AccY_error + (atan2 (AccX_g, AccZ_g)) * (180.0 / PI);
-    AccZ_error = AccZ_error + AccZ_g;
+    AccX_error = AccX_error + AccX_g;
+    AccY_error = AccY_error + AccY_g;
+    AccZ_error = AccZ_error + AccZ_g - 1.0; // subtracting 1g for Z-axis to account for gravity
     b++;
   }
 
@@ -106,28 +108,30 @@ void AccError() {
 }
 
 void setup() {
-Serial.begin(115200);
-pinMode(BRAKE, OUTPUT);
-pinMode(ENC_A, INPUT);
-pinMode(ENC_B, INPUT);
-pinMode(DIR, OUTPUT);
+  Serial.begin(115200);
+  pinMode(BRAKE, OUTPUT);
+  pinMode(ENC_A, INPUT);
+  pinMode(ENC_B, INPUT);
+  pinMode(DIR, OUTPUT);
 
-Wire.begin(SDA, SCL);
-Wire.beginTransmission(MPU);
-Wire.write(0x6B); // PWR_MGMT_1 register
-Wire.write(0x00); // set to zero (wakes up the MPU-6050)
-Wire.endTransmission(true);
+  Wire.begin(SDA, SCL);
+  Wire.setClock(400000);
+  Wire.beginTransmission(MPU);
+  Wire.write(0x6B); // PWR_MGMT_1 register
+  Wire.write(0x00); // set to zero (wakes up the MPU-6050)
+  Wire.endTransmission(true);
 
-attachInterrupt(digitalPinToInterrupt(ENC_A), onEncA, CHANGE);
-attachInterrupt(digitalPinToInterrupt(ENC_B), onEncB, CHANGE);
-ledcAttach(PWM, 20000, 8);
+  attachInterrupt(digitalPinToInterrupt(ENC_A), onEncA, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(ENC_B), onEncB, CHANGE);
+  ledcAttach(PWM, 20000, 8);
 
-digitalWrite(BRAKE, HIGH);
-digitalWrite(DIR, HIGH);
+  digitalWrite(BRAKE, HIGH);
+  digitalWrite(DIR, HIGH);
 
-GyroError();
-AccError();
-delay (1000);
+  GyroError();
+  AccError();
+  delay (1000);
+  PT_US = micros();
 }
 
  void loop() {
@@ -158,8 +162,8 @@ delay (1000);
 ledcWrite(PWM, 255);
 
   CT_US = micros();
-  if (CT_US - PT_US >= dT) {
-
+  if (CT_US - PT_US >= dT) { // 10ms
+    dts= (CT_US - PT_US) / 1000000.0; // convert microseconds to seconds
     Wire.beginTransmission(MPU);
     Wire.write(0x43); // starting with register 0x43 (GYRO_XOUT_H)
     Wire.endTransmission(false);
@@ -173,9 +177,9 @@ ledcWrite(PWM, 255);
     GyroY_dps = GyroY_raw / 131.0;
     GyroZ_dps = GyroZ_raw / 131.0;
 
-    GyroX = GyroX + (GyroX_dps - GyroX_error_dps) * (dT / 1000000.0);
-    GyroY = GyroY + (GyroY_dps - GyroY_error_dps) * (dT / 1000000.0);   
-    GyroZ = GyroZ + (GyroZ_dps - GyroZ_error_dps) * (dT / 1000000.0);
+    GyroX = GyroX_dps - GyroX_error_dps;
+    GyroY = GyroY_dps - GyroY_error_dps;
+    GyroZ = GyroZ_dps - GyroZ_error_dps;
 
     Wire.beginTransmission(MPU);
     Wire.write(0x3B); // starting with register 0x3B (ACCEL_XOUT_H)
@@ -186,20 +190,20 @@ ledcWrite(PWM, 255);
     AccY_raw = (Wire.read() << 8 | Wire.read());
     AccZ_raw = (Wire.read() << 8 | Wire.read());
 
-    AccX_g = AccX_raw / 16384.0;
-    AccY_g = AccY_raw / 16384.0;
-    AccZ_g = AccZ_raw / 16384.0;
+    AccX_g = (AccX_raw / 16384.0) - AccX_error;
+    AccY_g = (AccY_raw / 16384.0) - AccY_error;
+    AccZ_g = (AccZ_raw / 16384.0) - AccZ_error;
 
-    AccX = (atan2 (AccY_g, AccZ_g)) * (180.0 / PI) - AccX_error;
-    AccY = (atan2 (AccX_g, AccZ_g)) * (180.0 / PI) - AccY_error;
-
+    AccX = (atan2 (AccY_g, AccZ_g)) * (180.0 / PI);
+    AccY = (atan2 (-AccX_g, sqrt (AccY_g * AccY_g + AccZ_g * AccZ_g))) * (180.0 / PI);
+    
     //Serial.printf("AccX: %.2f, AccY: %.2f\n", AccX, AccY);
 
-    roll =  0.96 * GyroX + 0.04 * AccX; 
-    pitch = 0.96 * GyroY + 0.04 * AccY; 
-    yaw = 1 * GyroZ;
+    roll =  correction_factor * (roll + GyroX * dts) + (1 - correction_factor) * AccX; 
+    pitch = correction_factor * (pitch + GyroY * dts) + (1 - correction_factor) * AccY; 
+    yaw = yaw + GyroZ * dts; // Yaw is only integrated from gyroscope data
     Serial.printf("Roll: %.2f, Pitch: %.2f, Yaw: %.2f\n", roll, pitch, yaw);   
-
+  
     PT_US = CT_US;
   }
 }
